@@ -1,0 +1,15 @@
+[tools]
+node = "lts"
+python = "3.12"
+go = "latest"
+java = "21"
+terraform = "latest"
+chezmoi = "latest"
+uv = "latest"
+
+{{ if eq .profile "private" -}}
+"npm:@openai/codex" = "latest"
+"aqua:google-antigravity/antigravity-cli" = "latest"
+{{ else if eq .profile "work" -}}
+"aqua:anthropics/claude-code" = "latest"
+{{ end -}}

@@ -2,34 +2,42 @@
 
 Chezmoi や Mise を利用した開発環境構築用のリポジトリ。
 
-## セットアップ手順
+## 初期セットアップ手順
 
-### Mac
+### 1. Chezmoi のインストール
 
-Mac では **Homebrew** と **Mise** が既にインストールされていることを前提としています。
-Miseはbrewでインストールである想定です。
+#### Mac
 
-1.  Mise で chezmoi をインストールします。
-    ```bash
-    mise use -g chezmoi
-    ```
-2.  Chezmoi を初期化し、設定を適用します。
-    ```bash
-    chezmoi init --apply https://github.com/nizyu/dotfiles.git
-    ```
+Mac では **Homebrew** と **Mise**（brew でのインストール想定）が既にインストールされていることを前提としています。Mise で chezmoi をインストールします。
 
-### Linux (Ubuntu, Arch, etc...)
+```bash
+mise use -g chezmoi
+```
 
-Linux ではセットアップスクリプトが Mise のインストールから自動で行います。
+#### Linux (Ubuntu, Arch, etc...)
 
-1.  Chezmoi をインストール（またはバイナリをダウンロード）します。
-    ```bash
-    sh -c "$(curl -fsLS get.chezmoi.io)"
-    ```
-2.  Chezmoi を初期化し、適用します。
-    ```bash
-    ./bin/chezmoi init --apply https://github.com/nizyu/dotfiles.git
-    ```
+Linux では後続のセットアップスクリプトが Mise や基本パッケージのインストールを自動で行います。まず Chezmoi バイナリをインストールします。
+
+```bash
+sh -c "$(curl -fsLS get.chezmoi.io)"
+```
+
+### 2. 初期化と設定の適用
+
+リポジトリを指定して Chezmoi を初期化・適用します（Linux でバイナリをカレントディレクトリにダウンロードした場合は `./bin/chezmoi` を使用してください）。
+
+```bash
+chezmoi init --apply https://github.com/nizyu/dotfiles.git
+```
+
+実行時に以下の初期設定項目の入力が求められます。
+
+- **`email`**: Git などで使用するメールアドレス
+- **`profile`**: 利用環境の区分
+  - `private`
+  - `work`
+
+適用後、OS ごとのパッケージ導入と `mise install` が自動で実行されます。
 
 ## 管理・運用
 
@@ -38,4 +46,5 @@ Linux ではセットアップスクリプトが Mise のインストールか�
 - 設定の追加: `chezmoi add ~/.config/xxx`
 - 設定の編集: `chezmoi edit ~/.zshrc`
 - 変更の適用: `chezmoi apply`
+- 初期設定（`email` / `profile`）の再設定: `chezmoi init --prompt --apply`
 - リポジトリへの反映: `chezmoi cd` して git manage
