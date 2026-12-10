@@ -39,3 +39,12 @@ Linux ではセットアップスクリプトが Mise のインストールか�
 - 設定の編集: `chezmoi edit ~/.zshrc`
 - 変更の適用: `chezmoi apply`
 - リポジトリへの反映: `chezmoi cd` して git manage
+
+### 環境プロファイル (`profile`)
+
+`chezmoi init` 時に環境プロファイル（`private` / `work`）を選択し、Mise でインストールする AI Agent ツールを切り替えています。
+
+- `private`: `npm:@openai/codex`、`aqua:google-antigravity/antigravity-cli`
+- `work`: `aqua:anthropics/claude-code`
+
+プロファイルを設定・変更したい場合は `chezmoi init --apply`（再設定時は `chezmoi init --prompt --apply`）を実行してください。
