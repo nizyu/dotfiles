@@ -33,9 +33,9 @@ chezmoi init --apply https://github.com/nizyu/dotfiles.git
 実行時に以下の初期設定項目の入力が求められます。
 
 - **`email`**: Git などで使用するメールアドレス
-- **`profile`**: 利用環境の区分（Mise で導入する AI Agent ツールを切り替えます）
-  - `private`: 個人環境向け（`npm:@openai/codex`、`aqua:google-antigravity/antigravity-cli`）
-  - `work`: 会社環境向け（`aqua:anthropics/claude-code`）
+- **`profile`**: 利用環境の区分
+  - `private`
+  - `work`
 
 適用後、OS ごとのパッケージ導入と `mise install` が自動で実行されます。
 
